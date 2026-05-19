@@ -1,0 +1,19 @@
+services:
+  yolo-train:
+    image: ultralytics/ultralytics:latest
+    container_name: yolo_train_container
+    ipc: host 
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ./src:/usr/src/app/src
+      - ./datasets:/usr/src/app/datasets
+    environment:
+      - ROBOFLOW_API_KEY=lhe0wRNFF7q3OFvEBI1e
+    working_dir: /usr/src/app
+    command: bash -c "pip install roboflow && python src/train.py"
