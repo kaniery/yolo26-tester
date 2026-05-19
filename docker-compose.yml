@@ -14,6 +14,8 @@ services:
       - ./src:/usr/src/app/src
       - ./datasets:/usr/src/app/datasets
     environment:
-      - ROBOFLOW_API_KEY=lhe0wRNFF7q3OFvEBI1e
+      - ROBOFLOW_API_KEY=${ROBOFLOW_API_KEY}
+      - ROBOFLOW_WORKSPACE=${ROBOFLOW_WORKSPACE}
+      - ROBOFLOW_PROJECT=${ROBOFLOW_PROJECT}
     working_dir: /usr/src/app
     command: bash -c "pip install roboflow && python src/train.py"
